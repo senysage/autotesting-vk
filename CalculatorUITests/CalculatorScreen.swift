@@ -67,8 +67,7 @@ struct CalculatorScreen: AppScreen {
 
     private func tapKey(_ symbol: String) throws {
         let button = app.buttons.matching(identifier: Locator.keyPrefix + symbol).element
-        guard button.waitForExistence(timeout: timeout),
-              button.wait(for: \.isHittable, toEqual: true, timeout: timeout) else {
+        guard button.isHittable || button.wait(for: \.isHittable, toEqual: true, timeout: timeout) else {
             throw UnavailableKey(symbol: symbol)
         }
 
@@ -77,7 +76,10 @@ struct CalculatorScreen: AppScreen {
 
     func displayText(waitingFor expected: String) -> String? {
         let result = display
-        guard result.waitForExistence(timeout: timeout) else { return nil }
+        guard result.exists || result.waitForExistence(timeout: timeout) else { return nil }
+        let current = result.label
+        if current == expected { return current }
+
         _ = result.wait(for: \.label, toEqual: expected, timeout: timeout)
 
         return result.exists ? result.label : nil

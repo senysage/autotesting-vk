@@ -27,12 +27,14 @@ class UITestCase: XCTestCase {
         monitor = addUIInterruptionMonitor(withDescription: "Прерывание работы приложения") { [weak self] alert in
             self?.dismissKnownAlert(alert) ?? false
         }
+
         app.launch()
     }
 
     final func resumeAfterInterruption() -> Bool {
         let alert = app.alerts.element
-        guard alert.waitForExistence(timeout: 5) else { return false }
+        guard alert.exists || alert.waitForExistence(timeout: 5) else { return false }
+
         return dismissKnownAlert(alert)
     }
 
@@ -47,7 +49,7 @@ class UITestCase: XCTestCase {
             screenshot.lifetime = .keepAlways
             activity.add(screenshot)
             button.tap()
-            return alert.waitForNonExistence(timeout: 5)
+            return !alert.exists || alert.waitForNonExistence(timeout: 5)
         }
     }
 
