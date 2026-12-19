@@ -1,6 +1,7 @@
 # ДЗ №9. UI-тесты калькулятора для iOS
 
 Тесты на Swift и XCUITest запускают [SwiftUICalculator](https://github.com/0xIce/SwiftUICalculator/tree/09e1216fd00c3d81898605d456f6cdff528f54ef) на симуляторе iPhone
+
 Исходники приложения включены в проект согласно [лицензии MIT](Calculator/LICENSE)
 
 ## Что проверяют тесты
